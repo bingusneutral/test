@@ -18,6 +18,8 @@ for _, Asset in Assets do
             Asset.CustomPhysicalProperties = PhysicalProperties.new(0.9, 0.4, 0.1, 1, 1.5)
         end
     end)
+
+    task.wait(0.02)
 end
 
 game.DescendantAdded:Connect(function(Asset)

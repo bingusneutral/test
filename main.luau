@@ -7,7 +7,8 @@ for _, Asset in Assets do
         end
     end
 
-    if Asset.Name:lower():sub(-4) == "ball" or Asset.Parent.Name:lower():sub(-4) == "ball" then continue end
+    if Asset and Asset.Name and Asset.Name:lower():sub(-4) == "ball" or Asset.Parent.Name:lower():sub(-4) == "ball" then continue end
+    
     pcall(function()
         Asset.Material = Enum.Material.SmoothPlastic
 
@@ -39,8 +40,8 @@ end)
 
 local freezecooldown = false
 
-local function freeze()
-    if freezecooldown then return end
+local function freeze(Action, InputState)
+    if InputState ~= Enum.UserInputState.Begin or freezecooldown then return end
     freezecooldown = true
 
     task.delay(2.5, function()
@@ -54,12 +55,7 @@ local function freeze()
     end
 end
 
-game:GetService("UserInputService").InputBegan:Connect(function(Input, GP)
-    if GP then return end
-    if Input.KeyCode ~= Enum.KeyCode.DPadRight then return end
-
-    freeze()
-end)
+game:GetService("ContextActionService"):BindAction("freeze", freeze, false, Enum.KeyCode.DPadRight)
 
 local function anglehigher(character)
     local Uniform = character:WaitForChild("Uniform", 15)
@@ -77,7 +73,7 @@ local function anglehigher(character)
     task.spawn(function()
         while character and character.Parent and hrp and hrp.Parent do
             if hrp.AssemblyLinearVelocity.Y > 46 then
-                hrp.AssemblyLinearVelocity += Vector3.new(0, 127.5, 0)
+                hrp.AssemblyLinearVelocity += Vector3.new(0, 130, 0)
             end
 
             task.wait()

@@ -1,4 +1,5 @@
 local freezecooldown = false
+local cooldown = false
 
 local function freeze(Action, InputState)
     if InputState ~= Enum.UserInputState.Begin or freezecooldown then return end
@@ -32,8 +33,14 @@ local function anglehigher(character)
 
     task.spawn(function()
         while character and character.Parent and hrp and hrp.Parent do
-            if hrp.AssemblyLinearVelocity.Y > 46 then
-                hrp.AssemblyLinearVelocity += Vector3.new(0, 130, 0)
+            if hrp.AssemblyLinearVelocity.Y > 46 and not cooldown then
+                cooldown = true
+
+                task.delay(0.7, function()
+                    cooldown = false
+                end)
+
+                hrp.AssemblyLinearVelocity += Vector3.new(0, 145, 0)
             end
 
             task.wait()

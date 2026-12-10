@@ -54,12 +54,7 @@ local function freeze()
     end
 end
 
-game:GetService("UserInputService").InputBegan:Connect(function(Input, GP)
-    if GP then return end
-    if Input.KeyCode ~= Enum.KeyCode.DPadRight then return end
-
-    freeze()
-end)
+game:GetService("ContextActionService"):BindAction("freeze", freeze, false, Enum.KeyCode.DPadDown)
 
 local anglecooldown = false
 

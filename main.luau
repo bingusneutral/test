@@ -11,7 +11,7 @@ for _, Asset in Assets do
     pcall(function()
         Asset.Material = Enum.Material.SmoothPlastic
 
-        Asset.Color = Color3.new(Asset.Color.R * 0.82, Asset.Color.G * 0.82, Asset.Color.B * 0.82)
+        Asset.Color = Color3.new(Asset.Color.R * 0.6, Asset.Color.G * 0.6, Asset.Color.B * 0.6)
 
         if not Asset:IsDescendantOf(game:GetService("Players").LocalPlayer.Character) and Asset:IsA("BasePart") then
             Asset.CustomPhysicalProperties = PhysicalProperties.new(0.9, 0.4, 0.1, 1, 1.5)

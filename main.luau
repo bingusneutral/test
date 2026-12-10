@@ -1,8 +1,46 @@
-local freezecooldown = false
-local cooldown = false
+local Assets = game:GetDescendants()
 
-local function freeze(Action, InputState)
-    if InputState ~= Enum.UserInputState.Begin or freezecooldown then return end
+for _, Asset in Assets do
+    if Asset:IsA("SpecialMesh") then
+        if not Asset.Parent:IsA("Model") and not Asset.Parent.Parent:IsA("Accessory") and Asset.Parent.Name ~= "Head" then
+            Asset.TextureContent = Content.none
+        end
+    end
+
+    if Asset.Name:lower():sub(-4) == "ball" or Asset.Parent.Name:lower():sub(-4) == "ball" then continue end
+    pcall(function()
+        Asset.Material = Enum.Material.SmoothPlastic
+
+        Asset.Color = Color3.new(Asset.Color.R * 0.82, Asset.Color.G * 0.82, Asset.Color.B * 0.82)
+
+        if not Asset:IsDescendantOf(game:GetService("Players").LocalPlayer.Character) and Asset:IsA("BasePart") then
+            Asset.CustomPhysicalProperties = PhysicalProperties.new(0.9, 0.4, 0.1, 1, 1.5)
+        end
+    end)
+end
+
+game.DescendantAdded:Connect(function(Asset)
+    if Asset:IsA("SpecialMesh") then
+        Asset.TextureContent = Content.none
+    end
+
+    if Asset.Name:lower():sub(-4) == "ball" or Asset.Parent and Asset.Parent.Name:lower():sub(-4) == "ball" then return end
+
+    pcall(function()
+        Asset.Material = Enum.Material.SmoothPlastic
+
+        Asset.Color = Color3.new(Asset.Color.R * 0.6, Asset.Color.G * 0.6, Asset.Color.B * 0.6)
+
+        if not Asset:IsDescendantOf(game:GetService("Players").LocalPlayer.Character) and Asset:IsA("BasePart") then
+            Asset.CustomPhysicalProperties = PhysicalProperties.new(0.9, 0.4, 0.1, 1, 1.5)
+        end
+    end)
+end)
+
+local freezecooldown = false
+
+local function freeze()
+    if freezecooldown then return end
     freezecooldown = true
 
     task.delay(2.5, function()
@@ -16,7 +54,12 @@ local function freeze(Action, InputState)
     end
 end
 
-game:GetService("ContextActionService"):BindAction("freeze", freeze, false, Enum.KeyCode.DPadRight)
+game:GetService("UserInputService").InputBegan:Connect(function(Input, GP)
+    if GP then return end
+    if Input.KeyCode ~= Enum.KeyCode.DPadRight then return end
+
+    freeze()
+end)
 
 local function anglehigher(character)
     local Uniform = character:WaitForChild("Uniform", 15)
@@ -33,14 +76,8 @@ local function anglehigher(character)
 
     task.spawn(function()
         while character and character.Parent and hrp and hrp.Parent do
-            if hrp.AssemblyLinearVelocity.Y > 46 and not cooldown then
-                cooldown = true
-
-                task.delay(0.7, function()
-                    cooldown = false
-                end)
-
-                hrp.AssemblyLinearVelocity += Vector3.new(0, 145, 0)
+            if hrp.AssemblyLinearVelocity.Y > 46 then
+                hrp.AssemblyLinearVelocity += Vector3.new(0, 127.5, 0)
             end
 
             task.wait()

@@ -61,6 +61,8 @@ game:GetService("UserInputService").InputBegan:Connect(function(Input, GP)
     freeze()
 end)
 
+local anglecooldown = false
+
 local function anglehigher(character)
     local Uniform = character:WaitForChild("Uniform", 15)
 
@@ -76,7 +78,13 @@ local function anglehigher(character)
 
     task.spawn(function()
         while character and character.Parent and hrp and hrp.Parent do
-            if hrp.AssemblyLinearVelocity.Y > 46 then
+            if hrp.AssemblyLinearVelocity.Y > 46 and not anglecooldown then
+                anglecooldown = true
+
+                task.delay(0.75, function()
+                    anglecooldown = false
+                end)
+
                 hrp.AssemblyLinearVelocity += Vector3.new(0, 127.5, 0)
             end
 
